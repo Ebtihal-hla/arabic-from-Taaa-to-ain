@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رحلة الحروف (ط، ظ، ع، غ)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Tajawal', sans-serif; background-color: #fffbeb; }
+        .letter-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); cursor: pointer; }
+        .active-letter { background-color: #d97706 !important; color: white !important; transform: scale(1.1); }
+        .movement-card { border-top: 4px solid transparent; transition: all 0.2s; }
+        .movement-card:hover { transform: translateY(-2px); }
+    </style>
+</head>
+<body class="text-slate-800">
+
+    <header class="bg-amber-600 text-white py-8 px-4 mb-8 text-center shadow-lg">
+        <h1 class="text-4xl font-bold mb-2">رحلة الحروف (ط، ظ، ع، غ)</h1>
+        <p class="text-amber-100 max-w-2xl mx-auto">تعرف على هذه الحروف القوية والمميزة وأصواتها مع الحركات!</p>
+    </header>
+
+    <main class="container mx-auto px-4 pb-12">
+        
+        <nav class="mb-10">
+            <div class="flex justify-center gap-4 px-2" id="letterNav"></div>
+        </nav>
+
+        <div id="contentDisplay" class="space-y-12">
+            <section class="grid lg:grid-cols-2 gap-8 items-start">
+                <div class="space-y-6">
+                    <div class="bg-white p-8 rounded-3xl shadow-md text-center border-2 border-amber-100">
+                        <div id="mainChar" class="text-9xl font-bold text-amber-600 mb-4">ط</div>
+                        <p class="text-xl text-amber-400">حرف <span id="mainCharName">الطاء</span></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="movement-card border-amber-200 bg-white p-6 rounded-xl shadow-sm letter-card">
+                        <div class="text-red-500 font-bold mb-1">الفتحة ( َ )</div>
+                        <div id="fathaSound" class="text-3xl font-bold mb-2">طَ</div>
+                        <div id="fathaExample" class="text-slate-600 font-medium">طائرة ✈️</div>
+                    </div>
+                    <div class="movement-card border-amber-200 bg-white p-6 rounded-xl shadow-sm letter-card">
+                        <div class="text-blue-500 font-bold mb-1">الضمة ( ُ )</div>
+                        <div id="dammaSound" class="text-3xl font-bold mb-2">طُ</div>
+                        <div id="dammaExample" class="text-slate-600 font-medium">طُيور 🐦</div>
+                    </div>
+                    <div class="movement-card border-amber-200 bg-white p-6 rounded-xl shadow-sm letter-card">
+                        <div class="text-emerald-500 font-bold mb-1">الكسرة ( ِ )</div>
+                        <div id="kasraSound" class="text-3xl font-bold mb-2">طِ</div>
+                        <div id="kasraExample" class="text-slate-600 font-medium">طِفل 👶</div>
+                    </div>
+                    <div class="movement-card border-amber-200 bg-white p-6 rounded-xl shadow-sm letter-card">
+                        <div class="text-slate-500 font-bold mb-1">السكون ( ْ )</div>
+                        <div id="sukunSound" class="text-3xl font-bold mb-2">طْ</div>
+                        <div id="sukunExample" class="text-slate-600 font-medium">مِسطرة 📏</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script>
+        const lettersData = {
+            'ط': { name: 'الطاء', f: ['طَ', 'طائرة ✈️'], d: ['طُ', 'طُيور 🐦'], k: ['طِ', 'طِفل 👶'], s: ['طْ', 'مِسطرة 📏'] },
+            'ظ': { name: 'الظاء', f: ['ظَ', 'ظَرف ✉️'], d: ['ظُ', 'ظُهور 🌸'], k: ['ظِ', 'ظِلّ 👤'], s: ['ظْ', 'عَظْم 🦴'] },
+            'ع': { name: 'العين', f: ['عَ', 'عَلَم 🇸🇦'], d: ['عُ', 'عُصفور 🐦'], k: ['عِ', 'عِنب 🍇'], s: ['عْ', 'ثَعْلَب 🦊'] },
+            'غ': { name: 'الغين', f: ['غَ', 'غَزال 🦌'], d: ['غُ', 'غُبار 🌫️'], k: ['غِ', 'غِراء 🧴'], s: ['غْ', 'مِغناطيس 🧲'] }
+        };
+
+        let activeLetter = 'ط';
+
+        function initNav() {
+            const nav = document.getElementById('letterNav');
+            Object.keys(lettersData).forEach(char => {
+                const btn = document.createElement('button');
+                btn.className = `letter-card w-14 h-14 rounded-full flex items-center justify-center text-2xl font-bold border-2 transition-all ${char === activeLetter ? 'active-letter border-amber-600' : 'bg-white border-amber-100 text-amber-600'}`;
+                btn.textContent = char;
+                btn.id = `nav-${char}`;
+                btn.onclick = () => selectLetter(char);
+                nav.appendChild(btn);
+            });
+        }
+
+        function selectLetter(char) {
+            document.querySelectorAll('#letterNav button').forEach(b => b.classList.remove('active-letter'));
+            document.getElementById(`nav-${char}`).classList.add('active-letter');
+            activeLetter = char;
+            updateView();
+        }
+
+        function updateView() {
+            const data = lettersData[activeLetter];
+            document.getElementById('mainChar').textContent = activeLetter;
+            document.getElementById('mainCharName').textContent = data.name;
+            document.getElementById('fathaSound').textContent = data.f[0];
+            document.getElementById('fathaExample').textContent = data.f[1];
+            document.getElementById('dammaSound').textContent = data.d[0];
+            document.getElementById('dammaExample').textContent = data.d[1];
+            document.getElementById('kasraSound').textContent = data.k[0];
+            document.getElementById('kasraExample').textContent = data.k[1];
+            document.getElementById('sukunSound').textContent = data.s[0];
+            document.getElementById('sukunExample').textContent = data.s[1];
+        }
+
+        window.onload = () => { initNav(); updateView(); };
+    </script>
+</body>
+</html>
